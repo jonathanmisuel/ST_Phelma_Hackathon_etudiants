@@ -1,5 +1,8 @@
 # Hackathon ST × Phelma 2026 — kit de départ : ToF multizone, accéléromètre + NanoEdge AI
 
+<p align="center"><img src="docs/logos_partenaires.png" width="720"
+  alt="Grenoble INP – Phelma · STMicroelectronics · Chaire Électronique Durable · Tech&amp;Fest"></p>
+
 Construisez un **objet intelligent** avec l'**IA embarquée NanoEdge AI** de STMicroelectronics : un capteur,
 une carte STM32, une IA que vous entraînez vous-mêmes, sans caméra ni cloud, tout se calcule dans le
 microcontrôleur.
