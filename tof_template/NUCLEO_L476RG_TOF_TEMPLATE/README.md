@@ -14,13 +14,14 @@ contains eight consecutive 8x8 measurements at 15 Hz.
 
 ## Application settings
 
-Edit `X-CUBE-TOF1/App/app_x-cube-tof1.c`:
+Edit `Inc/app_config.h` only. `X-CUBE-TOF1/App/app_x-cube-tof1.c` keeps the names of
+the ST example and takes their values from there:
 
-- `NEAI_MODE`: `0` logs data; `1` runs the classifier and prints the class name.
-- `MATRIX_RESOLUTION`: `64` for 8x8 or `16` for 4x4.
-- `SUCCESSIVE_MATRIX`: a power of two from 1 to 64.
-- `MIN_THRESHOLD` and `MAX_THRESHOLD`: the detection window in millimetres,
-  from 40 to 4000 mm.
+- `NEAI_MODE` = `APP_MODE`: `0` logs data; `1` runs the classifier and prints the class name.
+- `MATRIX_RESOLUTION` = `TOF_ZONES`: `64` for 8x8 or `16` for 4x4.
+- `SUCCESSIVE_MATRIX` = `SIGNAL_FRAMES`: a power of two from 1 to 64.
+- `MIN_THRESHOLD` and `MAX_THRESHOLD` = `TOF_MIN_MM` and `TOF_MAX_MM`: the detection window in
+  millimetres, from 40 to 4000 mm.
 
 Classification requires the right buffer size to match the model in
 `Inc/NanoEdgeAI.h`; the template library expects 512 distance values. When

@@ -39,7 +39,7 @@ tof_template/
 │   ├── Src/app.c                commun : boucle principale (capteur -> signal -> CSV ou NanoEdge -> décision)
 │   ├── Src/tof_ai.c (+ .h)      commun : adaptateur NanoEdge (classes repérées par leur nom, deux API)
 │   ├── Src/tof_sensor.c, uart_io.c   communs : capteur sur interruption, sorties série sans printf
-│   └── X-CUBE-TOF1/App/app_x-cube-tof1.c   modifié : garde les réglages du capteur de l'exemple ST
+│   └── X-CUBE-TOF1/App/app_x-cube-tof1.c   modifié : règle le capteur avec les valeurs de app_config.h
 ├── PARCOURS_GESTES.md           une journée : refaire les Gestes à partir du gabarit, pas à pas
 ├── PARCOURS_PFC.md              une journée : refaire Pierre-Feuille-Ciseaux, pas à pas
 ├── PARCOURS_SENTINELLE.md       une journée : refaire la Sentinelle, pas à pas
@@ -109,7 +109,7 @@ Une trame (`tof_frame_t`, `Inc/tof_frame.h`) contient 64 distances en mm (`dista
 (`status[i]` : 5, 6 ou 9 = mesure valide ; 255 = pas de cible). Zone n° i : colonne `i % 8`, ligne `i / 8`.
 
 **Si la taille du signal change**, la modifier partout : `SIGNAL_FRAMES`, `SIGNAL_AXES`, `SIGNAL_LEN` dans
-`Inc/app_config.h`, `SUCCESSIVE_MATRIX`, `AXES` dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, `longueur` et
+`Inc/app_config.h`, `longueur` et
 `affichage` dans `tools/profil_collecte.json`, et le projet du Studio. Des `#error` et `make test` signalent
 les oublis. Exemple complet, un signal à 4 axes comme les Gestes : [`GUIDE.md`](GUIDE.md), questions 13 et 16.
 
@@ -142,7 +142,7 @@ posture devant l'écran, comptage à une porte, niveau de remplissage, thérémi
 | Paramètre | Défaut | Rôle |
 |---|---|---|
 | `APP_MODE` | 0 | 0 collecte, 1 NanoEdge |
-| `TOF_MIN_MM` / `TOF_MAX_MM` | 40 / 400 | fenêtre de distance (aussi `MIN_THRESHOLD` / `MAX_THRESHOLD` dans `app_x-cube-tof1.c`) |
+| `TOF_MIN_MM` / `TOF_MAX_MM` | 40 / 400 | fenêtre de distance (reprise par `app_x-cube-tof1.c` sous les noms `MIN_THRESHOLD` / `MAX_THRESHOLD`) |
 | `TOF_TARGET_CLOSEST` | 0 | 1 = la cible la plus proche par zone (une main au-dessus d'un fond) ; 0 = la plus forte, comme ST |
 | `SIGNAL_FRAMES`, `SIGNAL_AXES`, `SIGNAL_LEN` | 8, 1, 512 | forme du signal (voir plus haut) |
 | `SIGNAL_MIN_ZONES` | 3 | zones dans la fenêtre pour déclencher un signal |

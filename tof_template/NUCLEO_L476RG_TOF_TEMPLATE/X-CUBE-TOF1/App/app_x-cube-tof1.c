@@ -22,24 +22,24 @@
   * remplacé par l'application (Src/app.c). main.c n'est pas modifié : il
   * appelle toujours MX_X_CUBE_TOF1_Init() puis MX_X_CUBE_TOF1_Process() en boucle.
   *
-  * Les RÉGLAGES DU CAPTEUR de l'exemple ST sont conservés ici, avec leurs
-  * commentaires d'origine (projet ST NUCLEO_L476RG_TOF_VL53L5A1, fourni dans
-  * ST-exemple/NUCLEO_L476RG_TOF_VL53L5A1.zip) : SUCCESSIVE_MATRIX,
+  * Les RÉGLAGES DU CAPTEUR de l'exemple ST (projet ST NUCLEO_L476RG_TOF_VL53L5A1, fourni
+  * dans ST-exemple/NUCLEO_L476RG_TOF_VL53L5A1.zip) gardent ici leurs noms : SUCCESSIVE_MATRIX,
   * MATRIX_RESOLUTION, AXES, NEAI_BUFFER_SIZE, MIN/MAX_THRESHOLD, NEAI_MODE, profil
   * (Profile.*) et interruption (ITConfig.*). Ils s'appliquent vraiment :
   * TOF1_SensorConfig() configure le capteur avec eux, et Src/tof_sensor.c l'appelle.
-  * GABARIT : ces réglages sont ceux de l'exemple ST, à adapter à votre projet. Différences :
+  * GABARIT : leurs VALEURS se règlent dans Inc/app_config.h, un seul endroit pour toute
+  * l'application, où leurs commentaires d'origine ont été repris. Ne rien changer ici.
+  * Différences avec l'exemple ST :
   *  - ITConfig.Criteria = RS_IT_DEFAULT (une interruption par trame) au lieu de
   *    RS_IT_IN_WINDOW : c'est Src/signal.c qui décide quelles trames garder ; avec
   *    RS_IT_DEFAULT, les seuils ne filtrent pas les mesures ;
   *  - MIN_THRESHOLD = 40 mm au lieu de 100 (TOF_MIN_MM) ;
-  *  - SUCCESSIVE_MATRIX, AXES suivent SIGNAL_FRAMES, SIGNAL_AXES ; NEAI_BUFFER_SIZE vaut SIGNAL_LEN,
-  *    pour qu'un signal qui n'est pas une pile de trames (par exemple 32 instants x 4 grandeurs,
-  *    comme les Gestes) soit possible ;
-  *  - NEAI_MODE suit APP_MODE (Inc/app_config.h) ;
+  *  - NEAI_BUFFER_SIZE vaut SIGNAL_LEN, pour qu'un signal qui n'est pas une pile de trames
+  *    (par exemple 32 instants x 4 grandeurs, comme les Gestes) soit possible ;
+  *  - NEAI_MODE suit APP_MODE ;
   *  - cible la plus proche ou la plus forte selon TOF_TARGET_CLOSEST (défaut : la plus forte).
-  * Les réglages aussi utilisés par le reste de l'application (Inc/app_config.h) sont
-  * vérifiés à la compilation : une valeur modifiée d'un seul côté donne un #error.
+  * Les limites de l'exemple ST sont vérifiées à la compilation : une valeur hors limites
+  * dans Inc/app_config.h donne un #error qui la nomme.
   *
   * Les appels sont dans des blocs USER CODE, mais NE PAS régénérer le code
   * depuis le .ioc sans vérifier ce fichier : CubeMX y recréerait l'exemple ST.
@@ -90,7 +90,7 @@ extern "C" {
 /* Private define ------------------------------------------------------------*/
 /* Les 7 lignes suivantes sont celles du fichier de ST (dans le zip), où elles sont
  * ACTIVES (NEAI_MODE 1) ; elles sont gardées ici en commentaire, pour mémoire. Les
- * réglages appliqués suivent, présentés comme dans ST-exemple/README.md.          */
+ * réglages appliqués suivent : mêmes noms, valeurs prises dans Inc/app_config.h.   */
 //#define SUCCESSIVE_MATRIX	8						/* How many successive matrix we get in our neai_buffer. Possible values: power of 2 between 1 and 64 */
 //#define MATRIX_RESOLUTION	64 						/* Possible values: 64 for 8x8 resolution, 16 for 4x4 resolution */
 //#define AXES				1						/* Possible value: 1 (distance data) */
@@ -99,27 +99,32 @@ extern "C" {
 //#define MAX_THRESHOLD		400 					/* Maximum distance in mm between sensor & object to detect. Possible values: 40 to 4000 */
 //#define NEAI_MODE			1						/* Possible values: 0 for data logging mode, 1 for NanoEdgeAI classification mode */
 
-#define SUCCESSIVE_MATRIX 8 /* How many successive matrix we get in our neai_buffer. Possible values: power of 2 between 1 and 64 */
-#define MATRIX_RESOLUTION 64 /* Possible values: 64 for 8x8 resolution, 16 for 4x4 resolution */
-#define AXES 1 /* Possible value: 1 (distance data) */
-#define NEAI_BUFFER_SIZE SIGNAL_LEN /* Gabarit : la taille vient de Inc/app_config.h (exemple ST : SUCCESSIVE_MATRIX * MATRIX_RESOLUTION * AXES) */
-#define MIN_THRESHOLD 40 /* Minimum distance in mm between sensor & object to detect. Possible values: 40 to 4000 */
-#define MAX_THRESHOLD 400 /* Maximum distance in mm between sensor & object to detect. Possible values: 40 to 4000 */
-#define NEAI_MODE APP_MODE /* Possible values: 0 for data logging mode, 1 for NanoEdgeAI classification mode */
+#define SUCCESSIVE_MATRIX SIGNAL_FRAMES   /* Inc/app_config.h */
+#define MATRIX_RESOLUTION TOF_ZONES       /* Inc/app_config.h */
+#define AXES              SIGNAL_AXES     /* Inc/app_config.h */
+#define NEAI_BUFFER_SIZE  SIGNAL_LEN      /* Inc/app_config.h (exemple ST : SUCCESSIVE_MATRIX * MATRIX_RESOLUTION * AXES) */
+#define MIN_THRESHOLD     TOF_MIN_MM      /* Inc/app_config.h */
+#define MAX_THRESHOLD     TOF_MAX_MM      /* Inc/app_config.h */
+#define NEAI_MODE         APP_MODE        /* Inc/app_config.h */
+#define FREQUENCY_HZ      TOF_FREQ_HZ     /* Inc/app_config.h (exemple ST : Profile.Frequency = 15) */
 
 
+/* Limites de l'exemple ST, vérifiées sur les valeurs de Inc/app_config.h. */
 #if (SUCCESSIVE_MATRIX < 1) || (SUCCESSIVE_MATRIX > 64) || \
     ((SUCCESSIVE_MATRIX & (SUCCESSIVE_MATRIX - 1)) != 0)
-#error SUCCESSIVE_MATRIX must be a power of two between 1 and 64
+#error SIGNAL_FRAMES (Inc/app_config.h) doit etre une puissance de 2 entre 1 et 64 (SUCCESSIVE_MATRIX)
 #endif
 #if (MATRIX_RESOLUTION != 16) && (MATRIX_RESOLUTION != 64)
-#error MATRIX_RESOLUTION must be 16 or 64
+#error TOF_GRID (Inc/app_config.h) doit valoir 8 (8x8) ou 4 (4x4) (MATRIX_RESOLUTION 64 ou 16)
 #endif
 #if (NEAI_MODE != 0) && (NEAI_MODE != 1)
 #error NEAI_MODE must be 0 or 1
 #endif
 #if (MIN_THRESHOLD < 40) || (MAX_THRESHOLD > 4000) || (MIN_THRESHOLD > MAX_THRESHOLD)
-#error Invalid distance thresholds
+#error TOF_MIN_MM / TOF_MAX_MM (Inc/app_config.h) : de 40 a 4000 mm, et TOF_MIN_MM <= TOF_MAX_MM
+#endif
+#if (FREQUENCY_HZ < 1) || (FREQUENCY_HZ > ((MATRIX_RESOLUTION == 64) ? 15 : 60))
+#error TOF_FREQ_HZ (Inc/app_config.h) : de 1 a 15 Hz en 8x8, de 1 a 60 Hz en 4x4
 #endif
 /* (Gabarit : contrôle fait seulement avec l'API récente de NanoEdge ;
  *  Src/tof_ai.c vérifie aussi la taille avec l'ancienne.)                          */
@@ -129,25 +134,9 @@ extern "C" {
 #endif
 #endif
 
-/* Gabarit : ces réglages doivent concorder avec Inc/app_config.h, utilisé par le reste
- * de l'application (construction du signal, tests sur PC).                       */
-#if SUCCESSIVE_MATRIX != SIGNAL_FRAMES
-#error SUCCESSIVE_MATRIX doit etre egal a SIGNAL_FRAMES (Inc/app_config.h)
-#endif
-#if AXES != SIGNAL_AXES
-#error AXES doit etre egal a SIGNAL_AXES (Inc/app_config.h)
-#endif
-#if MATRIX_RESOLUTION != TOF_ZONES
-#error MATRIX_RESOLUTION doit etre egal a TOF_ZONES (Inc/app_config.h) : application travaille en 8x8
-#endif
-#if (SIGNAL_AXES == 1) && ((SUCCESSIVE_MATRIX * MATRIX_RESOLUTION) != SIGNAL_LEN)
-#error Signal de distances (SIGNAL_AXES 1) : SIGNAL_LEN doit valoir SUCCESSIVE_MATRIX x 64 (Inc/app_config.h)
-#endif
-#if (MIN_THRESHOLD != TOF_MIN_MM) || (MAX_THRESHOLD != TOF_MAX_MM)
-#error MIN_THRESHOLD / MAX_THRESHOLD doivent etre egaux a TOF_MIN_MM / TOF_MAX_MM (Inc/app_config.h)
-#endif
-#if TOF_FREQ_HZ != 15
-#error Profile.Frequency vaut 15 Hz ici : TOF_FREQ_HZ (Inc/app_config.h) doit suivre
+/* Gabarit : un signal de distances brutes est une pile de trames (comme l'exemple ST). */
+#if (AXES == 1) && ((SUCCESSIVE_MATRIX * MATRIX_RESOLUTION) != NEAI_BUFFER_SIZE)
+#error Signal de distances (SIGNAL_AXES 1) : SIGNAL_LEN doit valoir SIGNAL_FRAMES x TOF_ZONES (Inc/app_config.h)
 #endif
 
 /* Private variables ---------------------------------------------------------*/
@@ -217,7 +206,7 @@ int32_t TOF1_SensorConfig(void)
   Profile.RangingProfile = RS_PROFILE_4x4_CONTINUOUS;
 #endif
   Profile.TimingBudget = 5; /* 5 ms < TimingBudget < 100 ms */
-  Profile.Frequency = 15; /* Hz */
+  Profile.Frequency = FREQUENCY_HZ; /* Hz (TOF_FREQ_HZ, Inc/app_config.h) */
   Profile.EnableAmbient = 0; /* Enable: 1, Disable: 0 */
   Profile.EnableSignal = 1; /* Enable: 1, Disable: 0 */
 

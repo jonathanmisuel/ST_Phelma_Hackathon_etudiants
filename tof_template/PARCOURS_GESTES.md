@@ -151,14 +151,13 @@ Ouvrez `Inc/app_config.h` dans CubeIDE. Les réglages du capteur sont en haut :
 #define TOF_MAX_MM         400     /* au-delà, c'est le fond */
 ```
 
-⚠️ `TOF_MIN_MM` et `TOF_MAX_MM` existent **aussi** dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, sous les noms
-`MIN_THRESHOLD` et `MAX_THRESHOLD` : changez-les **toujours des deux côtés**. Si vous oubliez, la compilation
-s'arrête sur un message `#error … doit etre egal a …` qui vous le rappelle.
+💡 Ces valeurs règlent aussi le capteur : `X-CUBE-TOF1/App/app_x-cube-tof1.c` (le code de l'exemple ST) les
+reprend sous les noms `MIN_THRESHOLD` et `MAX_THRESHOLD`. On ne les change donc **que dans `app_config.h`**.
 
 Pour chaque expérience : modifiez, *Build*, *Run*, reconnectez l'interface, observez, **puis remettez la
 valeur de départ**.
 
-🧪 **Expérience 1 : `TOF_MAX_MM`** (et `MAX_THRESHOLD`)
+🧪 **Expérience 1 : `TOF_MAX_MM`**
 
 | Valeur | Prédiction | Observation : à quelle hauteur la main est-elle encore vue ? Le plafond apparaît-il ? |
 |---|---|---|
@@ -193,7 +192,7 @@ on veut toujours la plus proche : **1**.
 ## 3. Un premier signal de geste
 
 *Durée : 50 minutes. Fichiers : `Inc/app_config.h`, `Inc/signal.h`, `Src/signal.c`,
-`X-CUBE-TOF1/App/app_x-cube-tof1.c`, `tools/profil_collecte.json`.*
+`tools/profil_collecte.json`.*
 
 ❓ **L'IA doit reconnaître un mouvement. Faut-il lui donner les 64 distances de chaque trame ?**
 <details><summary>Réponse</summary>
@@ -221,12 +220,7 @@ Dans l'Explorateur, depuis `mes_gestes\exemples\gestes\` vers votre projet `mes_
 | `decision.c` | `Src\decision.c` |
 | `profil_collecte.json` | `mes_gestes\tools\profil_collecte.json` |
 
-👉 Puis, dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, changez **trois lignes** (vers la ligne 100) :
-```c
-#define SUCCESSIVE_MATRIX 32 /* … */
-#define AXES 4 /* … */
-#define MAX_THRESHOLD 350 /* … */
-```
+(Rien à changer dans `X-CUBE-TOF1/App/app_x-cube-tof1.c` : il reprend les valeurs de `app_config.h`.)
 
 👉 Dans CubeIDE : clic droit sur le projet > *Refresh* (F5), puis *Project > Clean*, *Build*, *Run*.
 
@@ -633,8 +627,8 @@ plafond plus bas, une lampe). Collectez **dans les conditions de la démonstrati
 | `# ERREUR : init VL53L5CX` | carte du capteur mal enfoncée : la réenficher, puis RESET (bouton noir) |
 | `# Aucune trame recue du capteur depuis 1 s !` | idem |
 | `# En attente d'une cible` alors que la main est là | main trop haute (au-delà de `TOF_MAX_MM`), ou `SIGNAL_MIN_ZONES` trop grand |
-| des signaux partent sans main | plafond ou objet à moins de 35 cm : baisser `TOF_MAX_MM` **et** `MAX_THRESHOLD` |
-| `#error … doit etre egal a …` à la compilation | un réglage diffère entre `app_config.h` et `app_x-cube-tof1.c` (étape 3.1) |
+| des signaux partent sans main | plafond ou objet à moins de 35 cm : baisser `TOF_MAX_MM` |
+| `#error … (Inc/app_config.h) …` à la compilation | une valeur de `app_config.h` sort des limites du capteur : le message dit laquelle |
 | `#error La librairie NanoEdge n'attend pas SIGNAL_LEN valeurs` | le projet du Studio n'est pas « Generic, 4 axes » (étape 6), ou la librairie n'a pas été copiée |
 | `# ERREUR : init NanoEdge` | `libneai.a` et `NanoEdgeAI.h` ne viennent pas du même `.zip` : recopier les deux |
 | Dans l'interface : `Ligne ignorée : 512 valeurs au lieu de 128` | la carte a encore l'ancien programme (gabarit de départ) : *Clean*, *Build*, *Run* |

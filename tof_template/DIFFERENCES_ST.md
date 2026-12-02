@@ -26,7 +26,7 @@ fichiers ST modifiés sont `X-CUBE-TOF1/App/app_x-cube-tof1.c` et `app_x-cube-to
 
 | Fichier | Changement |
 |---|---|
-| `X-CUBE-TOF1/App/app_x-cube-tof1.c` | La boucle infinie de l'exemple est supprimée ; `MX_X_CUBE_TOF1_Init()` appelle `app_init()` et `MX_X_CUBE_TOF1_Process()` appelle `app_loop()`, dans des blocs `USER CODE`. **Les réglages de l'exemple sont conservés avec leurs commentaires** et appliqués par `TOF1_SensorConfig()`. Différences : `RS_IT_DEFAULT` (toutes les trames) au lieu de `RS_IT_IN_WINDOW`, `MIN_THRESHOLD` 40 mm au lieu de 100, `NEAI_MODE` = `APP_MODE`, cible la plus proche si `TOF_TARGET_CLOSEST`. Des `#error` vérifient l'accord avec `Inc/app_config.h` |
+| `X-CUBE-TOF1/App/app_x-cube-tof1.c` | La boucle infinie de l'exemple est supprimée ; `MX_X_CUBE_TOF1_Init()` appelle `app_init()` et `MX_X_CUBE_TOF1_Process()` appelle `app_loop()`, dans des blocs `USER CODE`. **Les réglages de l'exemple gardent leurs noms** et sont appliqués par `TOF1_SensorConfig()` ; leurs valeurs (et les commentaires de ST) sont dans `Inc/app_config.h`, le seul endroit où les changer. Différences : `RS_IT_DEFAULT` (toutes les trames) au lieu de `RS_IT_IN_WINDOW`, `MIN_THRESHOLD` 40 mm au lieu de 100, `NEAI_MODE` = `APP_MODE`, cible la plus proche si `TOF_TARGET_CLOSEST`. Des `#error` vérifient les limites de l'exemple ST (puissance de 2, 40 à 4000 mm, 15 Hz au plus en 8x8) |
 | `X-CUBE-TOF1/App/app_x-cube-tof1.h` | Déclaration de `TOF1_SensorConfig()` |
 | `.project`, `.cproject`, `.ioc` | Nom du projet uniquement (`NUCLEO_L476RG_TOF_TEMPLATE`) |
 

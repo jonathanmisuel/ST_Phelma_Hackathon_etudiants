@@ -3,9 +3,9 @@
  *
  * Cible : NUCLEO-L476RG + X-NUCLEO-53L5A1 (capteur central)
  *
- * Les réglages marqués (*) existent aussi dans X-CUBE-TOF1/App/app_x-cube-tof1.c
- * (MIN_THRESHOLD, MAX_THRESHOLD, SUCCESSIVE_MATRIX, AXES) : les modifier des deux côtés,
- * sinon un #error dit lequel. NEAI_BUFFER_SIZE y vaut SIGNAL_LEN.
+ * C'est le SEUL endroit où régler le capteur et la taille du signal :
+ * X-CUBE-TOF1/App/app_x-cube-tof1.c (le code de l'exemple ST) reprend ces valeurs sous les
+ * noms de ST, indiqués entre crochets [ ], et vérifie leurs limites (un #error dit laquelle).
  */
 #ifndef APP_CONFIG_H
 #define APP_CONFIG_H
@@ -27,12 +27,12 @@
 /* Capteur                                                                   */
 /* ------------------------------------------------------------------------- */
 #define TOF_GRID           8                      /* 8x8 zones                                  */
-#define TOF_ZONES          (TOF_GRID * TOF_GRID)  /* 64                                         */
-#define TOF_FREQ_HZ        15                     /* (*) max en 8x8                             */
+#define TOF_ZONES          (TOF_GRID * TOF_GRID)  /* [MATRIX_RESOLUTION] 64 = 8x8 (16 = 4x4) */
+#define TOF_FREQ_HZ        15                     /* [Profile.Frequency] Hz : 15 au plus en 8x8 (60 en 4x4) */
 #define TOF_TARGET_CLOSEST 0                      /* 1 = la cible la plus proche (une main) ;
                                                      0 = la plus forte (défaut du capteur, comme ST) */
-#define TOF_MIN_MM         40                     /* (*) MIN_THRESHOLD : en dessous, ignoré      */
-#define TOF_MAX_MM         400                    /* (*) MAX_THRESHOLD : au-delà, c'est le fond  */
+#define TOF_MIN_MM         40                     /* [MIN_THRESHOLD] mm, 40 à 4000 : en dessous, ignoré */
+#define TOF_MAX_MM         400                    /* [MAX_THRESHOLD] mm, 40 à 4000 : au-delà, c'est le fond */
 
 /* Liaison série : USART2 (port COM virtuel du ST-LINK), 115200 bauds, comme main.c (projet ST). */
 #define APP_UART_BAUD      115200
@@ -45,9 +45,9 @@
  * Une valeur = distance x 100 / TOF_MAX_MM (0..100) ; 100 = rien dans la fenêtre (fond).
  * Si votre signal n'est pas une pile de trames (par exemple 32 instants x 4 grandeurs),
  * donnez directement sa taille à SIGNAL_LEN et le nombre de grandeurs à SIGNAL_AXES.       */
-#define SIGNAL_FRAMES      8                      /* (*) SUCCESSIVE_MATRIX                       */
-#define SIGNAL_AXES        1                      /* (*) AXES : 1 = distances                    */
-#define SIGNAL_LEN         (SIGNAL_FRAMES * TOF_ZONES * SIGNAL_AXES)   /* 512 valeurs               */
+#define SIGNAL_FRAMES      8                      /* [SUCCESSIVE_MATRIX] puissance de 2, de 1 à 64 */
+#define SIGNAL_AXES        1                      /* [AXES] 1 = distances */
+#define SIGNAL_LEN         (SIGNAL_FRAMES * TOF_ZONES * SIGNAL_AXES)   /* [NEAI_BUFFER_SIZE] 512 valeurs */
 #define SIGNAL_MIN_ZONES   3                      /* zones dans la fenêtre pour déclencher       */
 
 /* ------------------------------------------------------------------------- */

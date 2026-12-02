@@ -166,8 +166,7 @@ scène.
 
 ## 3. Toute la scène
 
-*Durée : 40 minutes. Fichiers : `Inc/app_config.h`, `X-CUBE-TOF1/App/app_x-cube-tof1.c`,
-`tools/profil_collecte.json`.*
+*Durée : 40 minutes. Fichiers : `Inc/app_config.h`, `tools/profil_collecte.json`.*
 
 ### 3.1 Recopier les fichiers
 
@@ -181,14 +180,7 @@ Dans l'Explorateur, depuis `ma_sentinelle\exemples\sentinelle\` vers votre proje
 
 On garde pour l'instant le `signal.c` du gabarit.
 
-👉 Puis, dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, changez **une ligne** (vers la ligne 107) :
-```c
-#define MAX_THRESHOLD 2000 /* … */
-```
-(`SUCCESSIVE_MATRIX 8` et `AXES 1` ne changent pas : le signal garde sa taille, 8 × 64 = 512.)
-
-⚠️ `TOF_MAX_MM` (dans `app_config.h`) et `MAX_THRESHOLD` (dans `app_x-cube-tof1.c`) doivent **toujours**
-être égaux. Si vous oubliez, la compilation s'arrête sur un message `#error … doit etre egal a …`.
+💡 Rien à changer dans `X-CUBE-TOF1/App/app_x-cube-tof1.c` : il reprend les valeurs de `app_config.h`., dont `TOF_MAX_MM` (sous le nom `MAX_THRESHOLD`).
 
 👉 Dans CubeIDE : clic droit sur le projet > *Refresh* (F5), puis *Project > Clean*, *Build*, *Run*.
 
@@ -217,7 +209,7 @@ Déplacez un objet, passez la main devant.
 ✅ Les cases qui ont changé apparaissent : `+` rouge (quelque chose est apparu ou s'est rapproché), `−` bleu
 (quelque chose a disparu ou s'est éloigné).
 
-🧪 **Expérience 2 : `TOF_MAX_MM`** (et `MAX_THRESHOLD`). Avec la vue Écarts, retirez un objet posé **devant
+🧪 **Expérience 2 : `TOF_MAX_MM`**. Avec la vue Écarts, retirez un objet posé **devant
 le mur du fond**.
 
 | Valeur | Prédiction | Observation : voit-on le mur ? Le retrait de l'objet apparaît-il dans les Écarts ? |
@@ -648,7 +640,7 @@ pour cela un autre projet dans le Studio (*Anomaly detection*) et quelques ligne
 | `# Aucune trame recue du capteur depuis 1 s !` | idem |
 | `# En attente d'une cible` en collecte | le `signal.c` du gabarit attend une cible : copier celui de la Sentinelle (étape 4) |
 | `scene.h: No such file` à la compilation | `scene.h` n'est pas dans `Inc\` ou `scene.c` pas dans `Src\` (étape 4) ; puis *Refresh* |
-| `#error … doit etre egal a …` à la compilation | `TOF_MAX_MM` et `MAX_THRESHOLD` diffèrent (étape 3.1) |
+| `#error … (Inc/app_config.h) …` à la compilation | une valeur de `app_config.h` sort des limites du capteur : le message dit laquelle |
 | `#error La librairie NanoEdge n'attend pas SIGNAL_LEN valeurs` | le projet du Studio n'est pas « Generic, 1 axe » avec 512 valeurs (étape 6), ou la librairie n'a pas été copiée |
 | `# ERREUR : init NanoEdge` | `libneai.a` et `NanoEdgeAI.h` ne viennent pas du même `.zip` : recopier les deux |
 | `# ERREUR : pas de classe "normal" dans la librairie` | la classe a été renommée dans le Studio : refaire le projet avec `normal.csv` et `anomalie.csv` |

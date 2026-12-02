@@ -168,14 +168,13 @@ Ouvrez `Inc/app_config.h` dans CubeIDE. Les réglages du capteur sont en haut :
 #define TOF_MAX_MM         400     /* au-delà, c'est le fond */
 ```
 
-⚠️ `TOF_MIN_MM` et `TOF_MAX_MM` existent **aussi** dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, sous les noms
-`MIN_THRESHOLD` et `MAX_THRESHOLD` : changez-les **toujours des deux côtés**. Si vous oubliez, la compilation
-s'arrête sur un message `#error … doit etre egal a …` qui vous le rappelle.
+💡 Ces valeurs règlent aussi le capteur : `X-CUBE-TOF1/App/app_x-cube-tof1.c` (le code de l'exemple ST) les
+reprend sous les noms `MIN_THRESHOLD` et `MAX_THRESHOLD`. On ne les change donc **que dans `app_config.h`**.
 
 Pour chaque expérience : modifiez, *Build*, *Run*, reconnectez l'interface, observez, **puis remettez la
 valeur de départ**.
 
-🧪 **Expérience 1 : `TOF_MAX_MM`** (et `MAX_THRESHOLD`). Montrez une feuille, l'avant-bras vertical.
+🧪 **Expérience 1 : `TOF_MAX_MM`**. Montrez une feuille, l'avant-bras vertical.
 
 | Valeur | Prédiction | Observation : jusqu'à quelle hauteur la main est-elle vue ? L'avant-bras, le plafond, votre tête apparaissent-ils ? |
 |---|---|---|
@@ -209,8 +208,7 @@ proche : **1**.
 
 ## 3. La main seule
 
-*Durée : 50 minutes. Fichiers : `Inc/app_config.h`, `Src/signal.c`, `X-CUBE-TOF1/App/app_x-cube-tof1.c`,
-`tools/profil_collecte.json`.*
+*Durée : 50 minutes. Fichiers : `Inc/app_config.h`, `Src/signal.c`, `tools/profil_collecte.json`.*
 
 ❓ **La même main, tenue à 8 cm puis à 13 cm, donne des distances très différentes. Faut-il que l'IA
 apprenne toutes les hauteurs ?**
@@ -262,11 +260,7 @@ Dans l'Explorateur, depuis `mon_pfc\exemples\pierre_feuille_ciseaux\` vers votre
 | `signal_v1.c` | `Src\signal.c` (renommer en `signal.c`) |
 | `profil_collecte.json` | `mon_pfc\tools\profil_collecte.json` |
 
-👉 Puis, dans `X-CUBE-TOF1/App/app_x-cube-tof1.c`, changez **une ligne** (vers la ligne 107) :
-```c
-#define MAX_THRESHOLD 200 /* … */
-```
-(`SUCCESSIVE_MATRIX 8` et `AXES 1` ne changent pas : le signal garde sa taille, 8 × 64 = 512.)
+(Rien à changer dans `X-CUBE-TOF1/App/app_x-cube-tof1.c` : il reprend les valeurs de `app_config.h`.)
 
 👉 Dans CubeIDE : clic droit sur le projet > *Refresh* (F5), puis *Project > Clean*, *Build*, *Run*.
 
@@ -753,8 +747,8 @@ C'est le principe d'un **engagement**, utilisé en cryptographie (enchères, vot
 | `# ERREUR : init VL53L5CX` | carte du capteur mal enfoncée : la réenficher, puis RESET (bouton noir) |
 | `# Aucune trame recue du capteur depuis 1 s !` | idem |
 | `# En attente d'une cible` alors que la main est là | main trop haute (au-delà de `TOF_MAX_MM`, 20 cm), ou vue sur moins de `SIGNAL_MIN_ZONES` cases : la rapprocher |
-| des signaux partent sans main | plafond ou objet à moins de 20 cm : baisser `TOF_MAX_MM` **et** `MAX_THRESHOLD` |
-| `#error … doit etre egal a …` à la compilation | un réglage diffère entre `app_config.h` et `app_x-cube-tof1.c` (étape 3.1) |
+| des signaux partent sans main | plafond ou objet à moins de 20 cm : baisser `TOF_MAX_MM` |
+| `#error … (Inc/app_config.h) …` à la compilation | une valeur de `app_config.h` sort des limites du capteur : le message dit laquelle |
 | `#error La librairie NanoEdge n'attend pas SIGNAL_LEN valeurs` | le projet du Studio n'est pas « Generic, 1 axe » avec 512 valeurs (étape 6), ou la librairie n'a pas été copiée |
 | `# ERREUR : init NanoEdge` | `libneai.a` et `NanoEdgeAI.h` ne viennent pas du même `.zip` : recopier les deux |
 | `# ERREUR : la librairie doit avoir les classes pierre, feuille et ciseaux` | les CSV ont été renommés dans le Studio : refaire le projet avec les noms `pierre`, `feuille`, `ciseaux` |

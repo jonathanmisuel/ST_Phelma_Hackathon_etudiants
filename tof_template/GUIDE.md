@@ -165,7 +165,7 @@ Pas forcément. Beaucoup de projets se règlent **sans code**, dans `Inc/app_con
 
 | Besoin | Réglage |
 |---|---|
-| une situation immobile (question 3) | `SIGNAL_FRAMES 1` (et `SUCCESSIVE_MATRIX 1` dans `app_x-cube-tof1.c`) : 64 valeurs |
+| une situation immobile (question 3) | `SIGNAL_FRAMES 1` : 64 valeurs |
 | un signal en continu (question 4) | `SIGNAL_MIN_ZONES 0` |
 | une autre distance de travail | `TOF_MIN_MM`, `TOF_MAX_MM` (question 11) |
 | une main au-dessus d'un fond | `TOF_TARGET_CLOSEST 1` : la cible la plus proche par zone |
@@ -182,8 +182,8 @@ scène (question 12) ou des grandeurs calculées (question 13).
 - `TOF_MAX_MM` : juste au-delà de la zone utile. **Tout ce qui est plus loin devient du fond** : un plafond,
   un mur, une personne derrière. Trop grand, le fond entre dans le signal et brouille l'apprentissage.
 
-Ces deux valeurs existent **aussi** dans `X-CUBE-TOF1/App/app_x-cube-tof1.c` (`MIN_THRESHOLD`,
-`MAX_THRESHOLD`) : changez-les des deux côtés, sinon un `#error` le signale.
+Ces deux valeurs règlent aussi le capteur : `X-CUBE-TOF1/App/app_x-cube-tof1.c` les reprend sous les noms
+de ST (`MIN_THRESHOLD`, `MAX_THRESHOLD`). On ne les change que dans `app_config.h`.
 </details>
 
 ### 12. Comment ne garder que la main, et pas le bras ni le fond ?
@@ -309,12 +309,11 @@ dans [`outils/README.md`, section « Le profil »](../outils/README.md#le-profil
 
 <details><summary>Réponse</summary>
 
-**Cinq endroits**, sinon la compilation ou la collecte le signalent :
+**Quatre endroits**, sinon la compilation ou la collecte le signalent :
 
 | Où | Quoi | Exemple de la question 13 |
 |---|---|---|
 | `Inc/app_config.h` | `SIGNAL_FRAMES`, `SIGNAL_AXES`, `SIGNAL_LEN` | `16`, `4`, `(SIGNAL_FRAMES * SIGNAL_AXES)` |
-| `X-CUBE-TOF1/App/app_x-cube-tof1.c` | `SUCCESSIVE_MATRIX`, `AXES` | `16`, `4` |
 | `tools/profil_collecte.json` | `longueur`, `affichage` | voir ci-dessous |
 | NanoEdge AI Studio | nombre d'axes, longueur par axe | Generic, **4 axes**, **16 points** |
 | `tests/test_host.c` | le comportement attendu de `signal.c` | à adapter |
@@ -469,7 +468,7 @@ variété. Si deux classes restent confondues, l'IA ne voit pas ce qui les disti
 | Message | Cause et solution |
 |---|---|
 | `#error La librairie NanoEdge n'attend pas SIGNAL_LEN valeurs` | le projet du Studio n'a pas la taille du signal (question 17), ou c'est encore la librairie modèle de ST |
-| `#error … doit etre egal a …` | un réglage diffère entre `app_config.h` et `app_x-cube-tof1.c` (question 16) |
+| `#error … (Inc/app_config.h) …` | une valeur de `app_config.h` sort des limites du capteur : le message dit laquelle |
 | `# ERREUR : init NanoEdge` | librairie non générée, ou moins de 2 classes |
 | `# En attente d'une cible` en permanence | rien dans la fenêtre : `TOF_MAX_MM` trop petit, ou `SIGNAL_MIN_ZONES` trop grand |
 | `Ligne ignorée : N valeurs au lieu de M` (outil de collecte) | `longueur` du profil différente de `SIGNAL_LEN`, ou carte en mode 1 |
