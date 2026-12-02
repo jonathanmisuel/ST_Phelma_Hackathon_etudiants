@@ -60,7 +60,7 @@ Les téléchargements sont longs : faites-les **avant**.
 5. 👉 Récupérer le dépôt **sur le disque Windows**, par exemple dans `Documents` :
    ```
    cd $HOME\Documents
-   git clone https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants.git
+   git clone https://github.com/jonathanmisuel/ST_Phelma_Hackathon_etudiants.git
    ```
 6. 👉 Prévoir **la scène** : un coin de table avec 3 ou 4 objets (une boîte, une bouteille, un livre
    debout), et de l'adhésif ou une pile de livres pour fixer la carte.

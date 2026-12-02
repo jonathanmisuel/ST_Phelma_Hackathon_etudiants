@@ -59,7 +59,7 @@ Les téléchargements sont longs : faites-les **avant**.
 5. 👉 Récupérer le dépôt **sur le disque Windows**, par exemple dans `Documents` :
    ```
    cd $HOME\Documents
-   git clone https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants.git
+   git clone https://github.com/jonathanmisuel/ST_Phelma_Hackathon_etudiants.git
    ```
 
 ✅ `python --version` répond, CubeIDE et NanoEdge AI Studio s'ouvrent.

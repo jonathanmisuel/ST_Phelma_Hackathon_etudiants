@@ -56,7 +56,7 @@ lisible, mais les `**`, les `|` des tableaux et les balises `<details>` apparais
 5. 👉 Récupérer le dépôt **sur le disque Windows**, par exemple dans `Documents` :
    ```
    cd $HOME\Documents
-   git clone https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants.git
+   git clone https://github.com/jonathanmisuel/ST_Phelma_Hackathon_etudiants.git
    ```
 6. 👉 Prévoir **le support** : une table en bois ou en aggloméré, ou une **planche** (une étagère) d'au moins
    60 cm ; de l'**adhésif double face épais** ou un petit serre-joint ; 4 **gommettes** numérotées.

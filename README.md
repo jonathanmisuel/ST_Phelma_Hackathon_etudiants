@@ -76,7 +76,7 @@ dépôt **sur le disque Windows** (par exemple dans `Documents`) :
 
 ```
 cd $HOME\Documents
-git clone https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants.git
+git clone https://github.com/jonathanmisuel/ST_Phelma_Hackathon_etudiants.git
 ```
 
 ⚠️ **Sortez les cartes de leur blister avec précaution** : les broches des connecteurs, sous les cartes,

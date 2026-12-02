@@ -53,7 +53,7 @@ lisible, mais les `**`, les `|` des tableaux et les balises `<details>` apparais
 5. 👉 Récupérer le dépôt **sur le disque Windows**, par exemple dans `Documents` :
    ```
    cd $HOME\Documents
-   git clone https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants.git
+   git clone https://github.com/jonathanmisuel/ST_Phelma_Hackathon_etudiants.git
    ```
 6. 👉 Prévoir un **câble USB long** (1,5 à 2 m) : il laisse plus de liberté pour les gestes.
 
