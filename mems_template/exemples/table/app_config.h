@@ -1,7 +1,7 @@
 /**
  * app_config.h - Configuration du gabarit MEMS, réglée pour la TABLE QUI ÉCOUTE (PARCOURS_TABLE.md)
  *
- * Cible : NUCLEO-L476RG + X-NUCLEO-IKS01A2 (LSM6DSL) ou X-NUCLEO-IKS01A3 (LSM6DSO). Ce fichier est le même
+ * Cible : NUCLEO-L476RG + X-NUCLEO-IKS01A1 (LSM6DS0), IKS01A2 (LSM6DSL) ou IKS01A3 (LSM6DSO). Ce fichier est le même
  * dans les deux projets : seul Core/Src/imu_sensor.c dépend de la carte.
  * Ce qui est propre à VOTRE projet se règle ici, puis dans Core/Src/signal.c et Core/Src/decision.c.
  */
@@ -29,7 +29,7 @@
 /* ------------------------------------------------------------------------- */
 /* Deux façons de lire le capteur :
  *   0 = INTERROGATION : accéléromètre ET gyroscope, un échantillon à la fois (comme la baguette).
- *       Cartes IKS01A2 et IKS01A3, jusqu'à 208 Hz.
+ *       Cartes IKS01A1, IKS01A2 et IKS01A3, jusqu'à 208 Hz.
  *   1 = FIFO : accéléromètre SEUL, rangé par le capteur dans sa mémoire et lu par paquets (comme la
  *       table qui écoute). Carte IKS01A3 seulement, jusqu'à 3333 Hz.                              */
 #define IMU_READ_FIFO      1

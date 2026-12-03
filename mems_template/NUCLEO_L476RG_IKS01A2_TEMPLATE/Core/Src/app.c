@@ -74,7 +74,7 @@ void app_init(void)
         uart_puts(" de la ");
         uart_puts(imu_board);
         uart_puts("\r\n");
-        fatal("init du capteur (carte d'extension bien enfichee ? bon projet, IKS01A2 ou IKS01A3 ?)", err);
+        fatal("init du capteur (carte d'extension bien enfichee ? X-NUCLEO-IKS01A1, A2 ou A3 ?)", err);
     }
 #if APP_MODE == APP_MODE_NANOEDGE
     int n = mems_ai_init();
@@ -88,6 +88,9 @@ void app_init(void)
 #endif
     uart_puts("# Pret. ");
     uart_puts(imu_name);
+    uart_puts(" (");
+    uart_puts(imu_board);
+    uart_puts(")");
     uart_puts(IMU_READ_FIFO ? " lu par sa FIFO a " : " interroge a ");
     uart_put_int(IMU_ODR_HZ);
     uart_puts(" Hz. Un signal = ");

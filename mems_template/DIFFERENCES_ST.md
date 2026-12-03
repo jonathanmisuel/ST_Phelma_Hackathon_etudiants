@@ -35,7 +35,7 @@ Identiques **octet pour octet** dans les deux projets (vérifié par `make test`
 | `Core/Inc/app_config.h` | Réglages : mode, lecture du capteur, cadence, pleines échelles, taille du signal, décision |
 | `Core/Inc/app.h`, `Core/Src/app.c` | Boucle principale commune : capteur → signal → CSV (collecte) ou NanoEdge → décision |
 | `Core/Inc/imu_sample.h` | Un échantillon : accélération (mg), vitesse angulaire (mdps) |
-| `Core/Inc/imu_sensor.h`, `Core/Src/imu_sensor.c` | Lecture du capteur par le BSP de ST. **IKS01A2** : LSM6DSL interrogé sur « donnée prête » (code de la baguette). **IKS01A3** : LSM6DSO interrogé (code de la baguette) ou lu par sa FIFO (code de la table qui écoute), selon `IMU_READ_FIFO` |
+| `Core/Inc/imu_sensor.h`, `Core/Src/imu_sensor.c` | Lecture du capteur. **Projet IKS01A2** : registres lus directement par le bus I2C du BSP (`BSP_I2C1_ReadReg`), carte reconnue par le WHO_AM_I : LSM6DS0 (IKS01A1, 238 Hz ramenés à `IMU_ODR_HZ`), LSM6DSL (IKS01A2) ou LSM6DSO (IKS01A3), interrogés sur « donnée prête » ; déblocage du bus I2C au démarrage (9 impulsions sur SCL), utile après un RESET en pleine lecture. **Projet IKS01A3** : LSM6DSO par le BSP de ST, interrogé (code de la baguette) ou lu par sa FIFO (code de la table qui écoute), selon `IMU_READ_FIFO` |
 | `Core/Inc/signal.h`, `Core/Src/signal.c` | **À adapter** : construction du signal. Par défaut, fenêtres continues, comme DataLogTerminal. Code portable, testé sur PC |
 | `Core/Inc/decision.h`, `Core/Src/decision.c` | **À adapter** : ce que fait la carte d'un résultat. Par défaut, une ligne `RESULTAT …` |
 | `Core/Inc/mems_ai.h`, `Core/Src/mems_ai.c` | Adaptateur NanoEdge AI (classification ; classes repérées par leur nom ; deux générations d'API) |

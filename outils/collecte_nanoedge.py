@@ -483,6 +483,7 @@ def run_gui(profile, out_dir, demo=False, port=None):
             self.rate_n, self.rate_t, self.rate = 0, time.monotonic(), 0.0
             self.bad_lines = 0
             self._last_wait = False
+            self._wait_text = ""
             self._style()
             self._build()
             self._bind_keys()
@@ -699,7 +700,10 @@ def run_gui(profile, out_dir, demo=False, port=None):
                 self.rate = self.rate_n / (now - self.rate_t)
                 self.rate_n, self.rate_t = 0, now
             if self.source and now - self.last_signal_t > NO_SIGNAL_S:
-                self.info.configure(text="Aucun signal (rien devant le capteur ?)")
+                # La carte dit ce qu'elle attend (« En attente : fais un geste ») : on l'affiche ; sinon, rien
+                # n'arrive (gabarit ToF : rien devant le capteur ?).
+                self.info.configure(text=self._wait_text if self._last_wait and self._wait_text
+                                    else "Aucun signal (rien devant le capteur ?)")
                 if self.state == "recording":
                     self.rec_lbl.configure(text=f"{self.cls.get().upper()} : {self.files.current[3]}/{self.get_target()}"
                                                 "  — aucun signal ?")
@@ -737,6 +741,8 @@ def run_gui(profile, out_dir, demo=False, port=None):
                 self.log.delete("end-2l linestart", "end-1c")
             self.log.insert("end-1c", text + "\n", tag or ())
             self._last_wait = waiting
+            if waiting:
+                self._wait_text = text
             if int(self.log.index("end-1c").split(".")[0]) > 500:
                 self.log.delete("1.0", "100.0")
             self.log.see("end")

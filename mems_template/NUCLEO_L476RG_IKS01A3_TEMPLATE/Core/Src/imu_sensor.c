@@ -14,8 +14,8 @@
 
 #define IMU  IKS01A3_LSM6DSO_0
 
-const char *const imu_name = "LSM6DSO";
-const char *const imu_board = "X-NUCLEO-IKS01A3";
+const char *imu_name = "LSM6DSO";
+const char *imu_board = "X-NUCLEO-IKS01A3";
 
 #if !IMU_READ_FIFO
 /* ------------------------------------------------------------------------- */

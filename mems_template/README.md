@@ -1,6 +1,6 @@
 # Gabarit MEMS : point de départ pour un nouveau projet accéléromètre + NanoEdge AI
 
-NUCLEO-L476RG + **X-NUCLEO-IKS01A2** (LSM6DSL) ou **X-NUCLEO-IKS01A3** (LSM6DSO) : accéléromètre et gyroscope
+NUCLEO-L476RG + **X-NUCLEO-IKS01A1** (LSM6DS0), **X-NUCLEO-IKS01A2** (LSM6DSL) ou **X-NUCLEO-IKS01A3** (LSM6DSO) : accéléromètre et gyroscope
 3 axes + **NanoEdge AI** (classification N-classes).
 
 Les deux parcours MEMS (Baguette magique, Table qui écoute) partagent l'essentiel de leur code :
@@ -28,10 +28,16 @@ Tout le reste est commun et n'a pas à être modifié (sauf les réglages de `Co
 
 | Carte | Capteur | Projet | Lecture du capteur |
 |---|---|---|---|
+| X-NUCLEO-**IKS01A1** | LSM6DS0 | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` (carte détectée au démarrage) | interrogation seulement (238 Hz ramenés à `IMU_ODR_HZ`) |
 | X-NUCLEO-**IKS01A2** | LSM6DSL | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` | interrogation seulement (jusqu'à 208 Hz) |
 | X-NUCLEO-**IKS01A3** | LSM6DSO | `NUCLEO_L476RG_IKS01A3_TEMPLATE/` | interrogation, ou FIFO (jusqu'à 3333 Hz) |
 
 Les deux projets ont **les mêmes fichiers**, sauf `Core/Src/imu_sensor.c` (`make test` le vérifie).
+Celui du projet IKS01A2 lit le registre WHO_AM_I du capteur et **reconnaît seul les trois cartes** (IKS01A1,
+IKS01A2, IKS01A3) : en interrogation (la baguette), ce projet suffit pour toutes. Le message de démarrage
+nomme la carte trouvée, par exemple `# Pret. LSM6DS0 (X-NUCLEO-IKS01A1) interroge a 104 Hz`. Le projet
+IKS01A3 reste nécessaire pour la lecture par FIFO (la table qui écoute). ⚠️ Les axes du capteur ne sont pas
+orientés de la même façon sur les trois cartes : collecter et tester avec la carte de la démonstration.
 
 **Dès le premier flash**, le gabarit se comporte comme l'exemple DataLogTerminal de ST, qui envoie les
 mesures en continu, mais au format de NanoEdge : il lit l'accéléromètre à 104 Hz et, toutes les
@@ -55,7 +61,8 @@ mems_template/
 ├── PARCOURS_BAGUETTE.md              une journée : refaire la Baguette magique, pas à pas
 ├── PARCOURS_TABLE.md                 une journée : refaire la Table qui écoute, pas à pas
 ├── exemples/baguette/                les fichiers du parcours Baguette : app_config.h, signal_v1.c, signal.c,
-│                                     decision.c, profil_collecte.json ; augmenter.py (augmentation de données)
+│                                     decision.c, profil_collecte.json ; augmenter.py (augmentation de données) ;
+│                                     baguette.py (les sorts sur le PC, --demo sans carte)
 ├── exemples/table/                   ceux du parcours Table : app_config.h, signal_v1.c, signal.c, decision.c,
 │                                     profil_collecte.json ; piano.py (le piano sur le PC)
 ├── GUIDE.md                          construire son propre projet, en questions et réponses
@@ -188,6 +195,6 @@ la carte.
   (`signal_lost()`).
 - **La FIFO n'existe que dans le projet IKS01A3** : celle du LSM6DSL fonctionne autrement ; avec
   `IMU_READ_FIFO 1`, le projet IKS01A2 s'arrête sur un `#error`.
-- **Pas encore essayé sur la carte** : le gabarit et ses exemples compilent dans les deux modes pour les deux
-  cartes, et leurs signaux sont essayés sur PC (`make test`) ; le code de lecture du capteur est repris de
-  projets déjà essayés sur la carte.
+- **Essayé sur la carte (2026-12-03)** : la baguette complète sur IKS01A2 (collecte, NanoEdge, reconnaissance,
+  `baguette.py`) ; démarrage et lecture des capteurs sur IKS01A1 et IKS01A3 avec le projet IKS01A2. La table
+  qui écoute (FIFO, IKS01A3) n'a encore été essayée que sur PC (`make test`).
