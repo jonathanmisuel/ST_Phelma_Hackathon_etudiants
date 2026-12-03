@@ -52,7 +52,7 @@ SHADES = " .:-=+*#%@"
 DIFF_PLUS = "#ef5350"    # écarts : plus proche qu'à la référence (quelque chose est apparu)
 DIFF_MINUS = "#42a5f5"   # plus loin (quelque chose a disparu)
 DIFF_SAME = "#3a3f47"
-NO_SIGNAL_S = 0.6        # sans signal depuis ce délai : « rien devant le capteur »
+NO_SIGNAL_S = 1.5        # sans signal depuis ce délai : « rien devant le capteur » (siège : 1 signal/s)
 
 
 def zone_color(profile, v):

@@ -39,3 +39,7 @@ __pycache__/
 
 # État local de STM32CubeIDE (fenêtres de débogage, chemins de la machine)
 *.launch
+
+# Copies de travail des gabarits (my_seat, mes_gestes...) : jamais dans le dépôt
+/my_*/
+/mes_*/
