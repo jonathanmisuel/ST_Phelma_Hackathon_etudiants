@@ -12,8 +12,9 @@ fait chaque réglage.
 Les fichiers à recopier sont tout prêts dans [`exemples/table/`](exemples/table/) : vous n'avez pas à taper
 de code, mais à **le lire et le comprendre**.
 
-⚠️ **Ce projet demande une carte X-NUCLEO-IKS01A3** : il lit le capteur par sa FIFO, qui n'existe dans le
-gabarit que pour le LSM6DSO de cette carte.
+⚠️ **Ce projet lit le capteur par sa FIFO** : importez le projet **`NUCLEO_L476RG_IKS01A2_TEMPLATE`**, qui
+reconnaît seul les cartes X-NUCLEO-IKS01A1, IKS01A2 et IKS01A3. Avec une IKS01A1, la cadence est de 952 Hz
+(au lieu de 1667 Hz) : rien à changer, le message de démarrage l'indique.
 
 📖 **Pour lire ce parcours mis en forme** (tableaux, réponses à déplier) : ouvrez-le sur la page GitHub du
 dépôt, ou dans Visual Studio Code (**Ctrl+Maj+V**). Dans un éditeur de texte simple (Bloc-notes), il reste
@@ -72,7 +73,7 @@ lisible, mais les `**`, les `|` des tableaux et les balises `<details>` apparais
 ### 1.1 Monter les cartes
 
 1. ⚠️ Sortez les cartes de leur blister **avec précaution** : les broches, sous les cartes, sont pointues.
-2. 👉 Vérifiez que la carte d'extension est une **X-NUCLEO-IKS01A3** (c'est écrit dessus).
+2. 👉 Notez le nom de la carte d'extension : **X-NUCLEO-IKS01A1, IKS01A2 ou IKS01A3** (c'est écrit dessus).
 3. 👉 Enfichez-la sur la **NUCLEO-L476RG** : les connecteurs noirs s'emboîtent d'une seule façon.
 4. 👉 Branchez le câble USB au PC. Pour l'instant, la carte reste **posée à plat sur la table**.
 
@@ -81,7 +82,7 @@ lisible, mais les `**`, les `|` des tableaux et les balises `<details>` apparais
 1. 👉 Dans l'Explorateur de fichiers, copiez le dossier `ST_Phelma_Hackathon_etudiants\mems_template` et collez-le
    dans le même dossier sous le nom **`ma_table`**.
 2. 👉 Dans CubeIDE : *File > Import > General > Existing Projects into Workspace* → *Browse* →
-   `ma_table\NUCLEO_L476RG_IKS01A3_TEMPLATE` → *Finish*.
+   `ma_table\NUCLEO_L476RG_IKS01A2_TEMPLATE` (pour les trois cartes) → *Finish*.
 
 ⚠️ N'importez **que votre copie**. En cas de souci d'import, voir [`CUBEIDE_IMPORT.md`](../CUBEIDE_IMPORT.md).
 
@@ -485,9 +486,11 @@ TAPE zone3 95%   (zone1 2% zone2 1% zone3 95% zone4 1% autre 1%)
 ### 8.1 Le piano
 
 1. 👉 Copiez `exemples\table\piano.py` dans `ma_table\tools\`.
-2. 👉 Fermez Tera Term, puis `python tools\piano.py` (sans carte : `python tools\piano.py --demo`).
+2. 👉 Fermez Tera Term, puis `python tools\piano.py` (sans carte : `python tools\piano.py --demo`), choisissez
+   le port et cliquez sur **Connecter**. Pour placer les touches comme vos gommettes, par exemple 4 et 1 en
+   haut, 3 et 2 en bas : `python tools\piano.py --grille "4 1, 3 2"`. Sans fenêtre : `--console`.
 
-✅ Une note par zone tapée : do, ré, mi, fa.
+✅ Une note par zone tapée : do, ré, mi, fa ; la touche de la zone s'allume.
 
 ❓ **Que signifient les trois sortes de lignes ?**
 <details><summary>Réponse</summary>
@@ -555,8 +558,7 @@ déplacée, carte décollée, objets lourds ajoutés : on recollecte.
 
 | Ce que vous voyez | Cause et solution |
 |---|---|
-| `# ERREUR : init du capteur …` | carte d'extension mal enfoncée, ou ce n'est pas une IKS01A3 |
-| `#error "La lecture par FIFO … n'existe que pour la carte IKS01A3"` | vous avez importé le projet IKS01A2 : importer `NUCLEO_L476RG_IKS01A3_TEMPLATE` |
+| `# ERREUR : init du capteur …` | carte d'extension mal enfoncée (le message liste ce qui répond sur le bus I2C) |
 | Cadence (`ech/s`) bien en dessous de 1667 | la carte ne vide pas la FIFO assez vite : passer à 833 Hz (`IMU_ODR_HZ`) et 128 échantillons (`SIGNAL_SAMPLES`, profil, Studio) |
 | `# En attente : table encore agitee` en permanence | une vibration permanente (ordinateur, ventilateur) : l'éloigner, ou `TAP_CALM_MG` à 40 |
 | Des tapes douces ignorées | `TAP_TRIGGER_MG` à 50 (expérience 3) |

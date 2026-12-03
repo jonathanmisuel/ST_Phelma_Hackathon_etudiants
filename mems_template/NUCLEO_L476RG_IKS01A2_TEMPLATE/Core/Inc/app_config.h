@@ -31,7 +31,8 @@
  *   0 = INTERROGATION : accéléromètre ET gyroscope, un échantillon à la fois (comme la baguette).
  *       Cartes IKS01A1, IKS01A2 et IKS01A3, jusqu'à 208 Hz.
  *   1 = FIFO : accéléromètre SEUL, rangé par le capteur dans sa mémoire et lu par paquets (comme la
- *       table qui écoute). Carte IKS01A3 seulement, jusqu'à 3333 Hz.                              */
+ *       table qui écoute). Cartes IKS01A2 et IKS01A3 jusqu'à 3333 Hz ; IKS01A1 : 952 Hz au plus (le
+ *       capteur prend alors 952 Hz tout seul, sans rien changer ici). Projet IKS01A2 (les 3 cartes). */
 #define IMU_READ_FIFO      0
 #define IMU_ODR_HZ         104     /* cadence fixe : 26, 52, 104, 208 (interrogation) ; ... 833, 1667, 3333 (FIFO) */
 #define IMU_ACC_FS_G       4       /* pleine échelle de l'accéléromètre : 2, 4, 8 ou 16 g             */
@@ -73,7 +74,7 @@
 #error "La lecture par FIFO (IMU_READ_FIFO 1) ne lit que l'accelerometre : SIGNAL_AXES 3"
 #endif
 #if !IMU_READ_FIFO && (IMU_ODR_HZ > 208)
-#error "Au-dela de 208 Hz, lire le capteur par sa FIFO : IMU_READ_FIFO 1 (carte IKS01A3)"
+#error "Au-dela de 208 Hz, lire le capteur par sa FIFO : IMU_READ_FIFO 1"
 #endif
 #if (IMU_ODR_HZ != 26) && (IMU_ODR_HZ != 52) && (IMU_ODR_HZ != 104) && (IMU_ODR_HZ != 208) && \
     (IMU_ODR_HZ != 416) && (IMU_ODR_HZ != 833) && (IMU_ODR_HZ != 1667) && (IMU_ODR_HZ != 3333)

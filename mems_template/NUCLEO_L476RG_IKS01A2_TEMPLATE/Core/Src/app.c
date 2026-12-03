@@ -92,7 +92,7 @@ void app_init(void)
     uart_puts(imu_board);
     uart_puts(")");
     uart_puts(IMU_READ_FIFO ? " lu par sa FIFO a " : " interroge a ");
-    uart_put_int(IMU_ODR_HZ);
+    uart_put_int((int32_t)imu_odr_hz);
     uart_puts(" Hz. Un signal = ");
     uart_put_int(SIGNAL_SAMPLES);
     uart_puts(SIGNAL_AXES == 6 ? " echantillons x 6 axes (ax,ay,az,gx,gy,gz)" : " echantillons x 3 axes (ax,ay,az)");

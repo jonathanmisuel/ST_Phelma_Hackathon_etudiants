@@ -20,7 +20,7 @@ Tout le reste est commun et n'a pas à être modifié (sauf les réglages de `Co
 - [**Baguette magique**](PARCOURS_BAGUETTE.md) : des gestes dans l'air, accéléromètre et gyroscope à 104 Hz,
   un signal par geste (IKS01A2 ou IKS01A3) ;
 - [**Table qui écoute**](PARCOURS_TABLE.md) : des tapes sur une table, accéléromètre à 1667 Hz par la FIFO,
-  un signal par tape (IKS01A3 seulement).
+  un signal par tape (IKS01A1, IKS01A2 ou IKS01A3, projet IKS01A2).
 
 👉 **Pour votre propre projet**, suivez le guide en questions et réponses [`GUIDE.md`](GUIDE.md).
 
@@ -28,15 +28,16 @@ Tout le reste est commun et n'a pas à être modifié (sauf les réglages de `Co
 
 | Carte | Capteur | Projet | Lecture du capteur |
 |---|---|---|---|
-| X-NUCLEO-**IKS01A1** | LSM6DS0 | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` (carte détectée au démarrage) | interrogation seulement (238 Hz ramenés à `IMU_ODR_HZ`) |
-| X-NUCLEO-**IKS01A2** | LSM6DSL | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` | interrogation seulement (jusqu'à 208 Hz) |
+| X-NUCLEO-**IKS01A1** | LSM6DS0 | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` (carte détectée au démarrage) | interrogation (238 Hz ramenés à `IMU_ODR_HZ`), ou FIFO (952 Hz au plus) |
+| X-NUCLEO-**IKS01A2** | LSM6DSL | `NUCLEO_L476RG_IKS01A2_TEMPLATE/` | interrogation (jusqu'à 208 Hz), ou FIFO (jusqu'à 3333 Hz) |
 | X-NUCLEO-**IKS01A3** | LSM6DSO | `NUCLEO_L476RG_IKS01A3_TEMPLATE/` | interrogation, ou FIFO (jusqu'à 3333 Hz) |
 
 Les deux projets ont **les mêmes fichiers**, sauf `Core/Src/imu_sensor.c` (`make test` le vérifie).
 Celui du projet IKS01A2 lit le registre WHO_AM_I du capteur et **reconnaît seul les trois cartes** (IKS01A1,
-IKS01A2, IKS01A3) : en interrogation (la baguette), ce projet suffit pour toutes. Le message de démarrage
-nomme la carte trouvée, par exemple `# Pret. LSM6DS0 (X-NUCLEO-IKS01A1) interroge a 104 Hz`. Le projet
-IKS01A3 reste nécessaire pour la lecture par FIFO (la table qui écoute). ⚠️ Les axes du capteur ne sont pas
+IKS01A2, IKS01A3), en interrogation (la baguette) comme par la FIFO (la table qui écoute) : ce projet suffit
+pour toutes. Le message de démarrage nomme la carte trouvée, par exemple `# Pret. LSM6DS0 (X-NUCLEO-IKS01A1)
+interroge a 104 Hz`. En FIFO, l'IKS01A1 ne dépasse pas 952 Hz : elle prend 952 Hz d'elle-même (une tape de
+256 échantillons dure alors 269 ms au lieu de 154 ms). ⚠️ Les axes du capteur ne sont pas
 orientés de la même façon sur les trois cartes : collecter et tester avec la carte de la démonstration.
 
 **Dès le premier flash**, le gabarit se comporte comme l'exemple DataLogTerminal de ST, qui envoie les
@@ -193,8 +194,10 @@ la carte.
   valeurs, 0,7 s pour 1536), les échantillons sont perdus, et le signal suivant commence après. Avec la
   FIFO, le capteur garde ses mesures, mais au-delà de sa capacité les plus anciennes sont écrasées
   (`signal_lost()`).
-- **La FIFO n'existe que dans le projet IKS01A3** : celle du LSM6DSL fonctionne autrement ; avec
-  `IMU_READ_FIFO 1`, le projet IKS01A2 s'arrête sur un `#error`.
+- **La FIFO, dans le projet IKS01A2, est lue registre par registre pour les trois capteurs** (LSM6DS0 :
+  32 échantillons ; LSM6DSL : mots de 16 bits x, y, z ; LSM6DSO : mots étiquetés). Le projet IKS01A3 garde
+  sa lecture par le BSP de ST.
 - **Essayé sur la carte (2026-12-03)** : la baguette complète sur IKS01A2 (collecte, NanoEdge, reconnaissance,
   `baguette.py`) ; démarrage et lecture des capteurs sur IKS01A1 et IKS01A3 avec le projet IKS01A2. La table
-  qui écoute (FIFO, IKS01A3) n'a encore été essayée que sur PC (`make test`).
+  qui écoute complète sur IKS01A2 avec le projet IKS01A2 (FIFO à 1673 ech/s, collecte, NanoEdge, `piano.py`) ;
+  sa lecture par FIFO sur IKS01A1 et IKS01A3 reste à essayer sur la carte.

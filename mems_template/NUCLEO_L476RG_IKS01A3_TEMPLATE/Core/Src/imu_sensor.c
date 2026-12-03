@@ -16,6 +16,7 @@
 
 const char *imu_name = "LSM6DSO";
 const char *imu_board = "X-NUCLEO-IKS01A3";
+uint32_t imu_odr_hz = IMU_ODR_HZ;
 
 #if !IMU_READ_FIFO
 /* ------------------------------------------------------------------------- */

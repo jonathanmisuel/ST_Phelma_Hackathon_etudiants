@@ -11,6 +11,7 @@
 
 extern const char *imu_name;           /* "LSM6DSO"... (connu après imu_init) pour les messages */
 extern const char *imu_board;          /* "X-NUCLEO-IKS01A3"... */
+extern uint32_t imu_odr_hz;            /* cadence réellement utilisée (Hz), connue après imu_init */
 
 /* Initialise le capteur à IMU_ODR_HZ, IMU_ACC_FS_G (et IMU_GYRO_FS_DPS en interrogation).
  * Retourne 0 si OK, sinon un code d'erreur négatif (étape qui a échoué). */

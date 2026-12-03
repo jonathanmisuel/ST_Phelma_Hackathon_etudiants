@@ -9,6 +9,7 @@
  * Touches : [h] menu, [r] cadence mesurée.
  */
 #include "decision.h"
+#include "imu_sensor.h"
 #include <string.h>
 #include "app.h"
 #include "app_config.h"
@@ -98,7 +99,7 @@ void decision_on_key(int c)
         uart_puts("# Cadence mesuree : ");
         uart_put_int((int32_t)app_sample_rate());
         uart_puts(" ech/s (attendu ");
-        uart_put_int(IMU_ODR_HZ);
+        uart_put_int((int32_t)imu_odr_hz);
         uart_puts(")\r\n");
     }
 }

@@ -64,7 +64,7 @@ La **cadence** (`IMU_ODR_HZ`) doit être au moins **deux fois** la fréquence la
 | vibration d'une machine | dizaines à centaines de Hz | 833 à 3333 Hz (FIFO) | 256 à 1024 |
 
 Jusqu'à 208 Hz, le gabarit **interroge** le capteur (accéléromètre et gyroscope) ; au-delà, il faut la
-**FIFO** (`IMU_READ_FIFO 1`, carte IKS01A3, accéléromètre seul).
+**FIFO** (`IMU_READ_FIFO 1`, accéléromètre seul ; IKS01A1 : 952 Hz au plus).
 </details>
 
 ### 4. Faut-il le gyroscope ?
@@ -301,7 +301,6 @@ s'y trouve en quelques secondes au lieu d'une heure sur la carte.
 | Message | Cause et solution |
 |---|---|
 | `# ERREUR : init du capteur …` | carte d'extension mal enfoncée, ou projet d'une autre carte (IKS01A2 / IKS01A3) |
-| `#error "La lecture par FIFO … n'existe que pour la carte IKS01A3"` | `IMU_READ_FIFO 1` dans le projet IKS01A2 |
 | `#error "Au-dela de 208 Hz, lire le capteur par sa FIFO …"` | `IMU_ODR_HZ` trop grand pour l'interrogation |
 | `#error "La librairie NanoEdge n'attend pas SIGNAL_LEN valeurs …"` | le projet du Studio n'a pas `SIGNAL_AXES` axes × `SIGNAL_SAMPLES` points |
 | `undefined reference to neai_…` | `libneai.a` et `NanoEdgeAI.h` ne viennent pas du même `.zip` |
